@@ -7,7 +7,7 @@
 | latest   | ✅        |
 | < latest | ❌        |
 
-Only the latest release of `fabiocicerchia-gandalf` receives security fixes.
+Only the latest release of `gandalf` receives security fixes.
 
 ## Reporting a vulnerability
 
