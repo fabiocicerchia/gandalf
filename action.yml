@@ -75,7 +75,7 @@ runs:
     # published, or on a fork) or if tools-image is empty.
     - name: Install cosign
       if: inputs.tools-image != '' && inputs.verify-tools-image == 'true'
-      uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532  # v4.1.3
+      uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
 
     # The image tag moves, and the image gets this job's token, so pinning the
     # action's SHA means nothing unless the pulled digest is verified too.
@@ -134,7 +134,7 @@ runs:
     - name: Mint GitHub App token
       id: app-token
       if: inputs.app-id != ''
-      uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       with:
         app-id: ${{ inputs.app-id }}
         private-key: ${{ inputs.app-private-key }}
@@ -195,7 +195,7 @@ runs:
     # annotations. Skipped on forks (read-only token) and when the toggle is off.
     - name: Ingest into code scanning
       if: inputs.code-scanning == 'true'
-      uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v3
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v3
       with:
         sarif_file: reports/gandalf.sarif
         category: gandalf
