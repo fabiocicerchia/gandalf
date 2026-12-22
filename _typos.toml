@@ -11,6 +11,8 @@ extend-ignore-re = [
 ]
 
 [default.extend-words]
+# Neovim's `:enew`, which opens an empty buffer. Not a misspelt "new".
+enew = "enew"
 # `noet` is `noexpandtab` in the Vim help modeline, not a misspelling of "note".
 noet = "noet"
 # `colr` is the stand-in misspelling in the codespell-suggestion tests — the
