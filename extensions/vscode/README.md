@@ -91,9 +91,9 @@ finds it in whichever way you already have it, in this order:
 
 1. `gandalf.path` — the wrapper `make install` writes, or a source checkout
    (the directory holding `src/gandalf`); either shape is recognised.
-2. The workspace itself, if you have gandalf's repository open.
-3. `gandalf` on your `PATH`.
-4. `~/.local/share/gandalf` — the clone the README's install steps put there.
+1. The workspace itself, if you have gandalf's repository open.
+1. `gandalf` on your `PATH`.
+1. `~/.local/share/gandalf` — the clone the README's install steps put there.
 
 Nothing found? `Gandalf: Check Environment` says so, with the fix.
 
@@ -122,7 +122,7 @@ nothing at all.
 ## Commands
 
 | Command | What it does |
-|---|---|
+| --- | --- |
 | `Gandalf: Scan Workspace` | Full run over the working tree. |
 | `Gandalf: Scan Current File` | Re-runs the gates scoped to the active file (`--path`). |
 | `Gandalf: Open Report` | The HTML scorecard, in an editor tab. |
@@ -144,7 +144,7 @@ squiggle as errors and the difference is the whole point when you are deciding
 what to look at first:
 
 | Icon | Level | Where it comes from |
-|---|---|---|
+| --- | --- | --- |
 | 🔥 `flame` | Critical | `CRITICAL` |
 | ⛔ `error` | High | `HIGH`, `ERROR` |
 | ⚠️ `warning` | Medium | `MEDIUM`, `MODERATE`, `WARNING` |
@@ -350,7 +350,7 @@ numbers below are from a synthetic tree of 10,000 findings over 2,000 files —
 larger than most real repositories, chosen so the costs are visible at all:
 
 | | Before | Now |
-|---|---|---|
+| --- | --- | --- |
 | Filesystem calls while streaming | 10,000 (one per finding) | 2,000 (one per distinct file) |
 | Normalizing a streamed run | 50 ms | 28 ms |
 | Re-deriving the board per scan | 269 ms | ~0 ms (memoized) |
@@ -463,7 +463,7 @@ with fixtures taken from real gate output.
 One job per module:
 
 | Module | What it is |
-|---|---|
+| --- | --- |
 | `extension.ts` | `activate` and `deactivate`: build the session, register, start |
 | `session.ts` | the components, the state they share, and running one scan |
 | `commands.ts` | every contributed command, in one table |

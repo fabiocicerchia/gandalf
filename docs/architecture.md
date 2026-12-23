@@ -47,7 +47,7 @@ runs them under bounded concurrency, then aggregates and renders the report.
 
 ## Data flow
 
-```
+```text
 scope → discover_gates → schedule (heaviest first) → run (bounded concurrency) → aggregate → render (RAG / SARIF / HTML)
 ```
 
@@ -116,7 +116,7 @@ concurrency + error isolation (`test_run`).
 
 ## Project layout
 
-```
+```text
 src/gandalf/     the package (CLI + gates/)
 tests/           pytest suite
 docs/            mkdocs documentation

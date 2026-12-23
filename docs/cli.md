@@ -3,7 +3,7 @@
 ## Flags
 
 | Flag | Effect |
-|------|--------|
+| ------ | -------- |
 | `--commit <sha>` | Evaluate that commit (checked out in a temp worktree, auto-removed). |
 | `--staged` | Evaluate staged changes only. |
 | `--path <dir>` | Limit scanning to git-tracked files under a folder. On its own it scans the whole folder; with `--staged`/`--commit` it narrows that change set to the folder. |
@@ -39,7 +39,7 @@ GitHub ` ```suggestion ` block — the reviewer commits it with **Commit
 suggestion**, or batches it with the rest, without leaving the diff.
 
 | Gate | Where the fix comes from |
-|------|--------------------------|
+| ------ | -------------------------- |
 | `ruff` | `fix.edits` — the same edits `ruff --fix` would apply |
 | `eslint` | the message's `fix` range, translated from character offsets |
 | `shellcheck` | `fix.replacements` (the safe ones it will suggest) |

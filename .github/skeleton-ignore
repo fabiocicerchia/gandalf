@@ -1,0 +1,7 @@
+# Files repo-skeleton's sync leaves alone in this repo: check-drift.sh neither
+# reports nor writes them. Each entry stops getting fleet fixes, so each says why.
+# Remove a line once the skeleton can express what the file does here.
+
+.github/workflows/ci.yml                 # builds and packages the VS Code extension too
+.github/workflows/release.yml            # publishes the tools image from tools.Dockerfile
+.github/workflows/gandalf-pr-review.yml  # dogfoods the action from ./ with the GitHub App

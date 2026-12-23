@@ -13,14 +13,14 @@ PYTHONPATH=/opt/gandalf/src python3 -m gandalf --no-llm --no-html --no-trend \
 ```
 
 | exit | meaning |
-|---|---|
+| --- | --- |
 | `0` | verdict is green or amber |
 | `1` | verdict is red — or, with `--min-score N`, the composite score is below N |
 
 ## Files
 
 | Platform | File | Copy it to |
-|---|---|---|
+| --- | --- | --- |
 | GitLab CI | [`gitlab-ci.yml`](gitlab-ci.yml) | `.gitlab-ci.yml` |
 | CircleCI | [`circleci-config.yml`](circleci-config.yml) | `.circleci/config.yml` |
 | Travis CI | [`travis.yml`](travis.yml) | `.travis.yml` |
@@ -112,7 +112,7 @@ exists off GitHub, so `--junit` is the portable equivalent: every gate becomes a
 test case, and the platform's own test UI does the rest.
 
 | Platform | Ingests JUnit as |
-|---|---|
+| --- | --- |
 | GitLab CI | `artifacts: reports: junit` → the MR's test report widget |
 | CircleCI | `store_test_results` → the Tests tab |
 | Azure DevOps | `PublishTestResults@2` → the Tests tab |

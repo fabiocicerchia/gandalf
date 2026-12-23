@@ -40,7 +40,7 @@ neither, and the `--debug` log is the only place it is named — look for a `gat
 ### Then: the levers, roughly in order of what they save
 
 | Lever | What it does |
-|---|---|
+| --- | --- |
 | `--no-llm` | Drops the LLM summary *and* the judge gates (`grill_me`, `codebase_architecture`, `well_architected`, `compliance`, the `skill_*` gates). Each is a full model round trip; with nothing listening at `GANDALF_LLM_URL` each is a connect timeout plus its retries instead. For an editor or pre-commit run this is usually the largest single saving. |
 | `skip` in `.gandalf.toml` | The honest answer for a gate that costs minutes and tells you something you already know from CI — `codeql`, `ci_act`, a full test-suite gate. In the repository, where it can be reviewed. |
 | `--cache` | A gate whose files did not change is not re-run at all. Advisory gates (`trivy`, `osv`, …) still expire after six hours, because a new CVE is a new answer for identical bytes. Each result is written as it lands, so a run that is killed still leaves everything that finished — the next scan starts where this one stopped. A gate that *could not* run is never cached; "tool missing" and "timed out" are not answers to keep. |
@@ -106,7 +106,7 @@ are machine-specific — the reference run below is a 16-core Linux box on Pytho
 3.13 — but the *ratios* travel.
 
 | Operation | Before | After | |
-|---|---:|---:|---|
+| --- | ---: | ---: | --- |
 | Rebuild the board, 40 streamed gates | — | 570 ms | |
 | Reconcile 20k findings | — | 136 ms | |
 | Cache key, 2k files + a 32 MiB blob | 108 ms | 100 ms | |
