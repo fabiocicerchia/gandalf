@@ -1,6 +1,15 @@
 {
   "Exclude": [
-    "^LICENSE$"
+    "^LICENSE$",
+    "(^|/)specs/\\.atlas-specs\\.json$",
+    "^docs/index\\.html$",
+    "^\\.github/workflows/proofhouse\\.yml$",
+    "^\\.github/workflows/publish-tools-image\\.yml$",
+    "^Makefile$",
+    "^examples/ci-platforms/buildkite-pipeline\\.yml$",
+    "^examples/ci-platforms/northflank-job\\.json$",
+    "^extensions/vscode/package\\.json$",
+    "^tools\\.Dockerfile$"
   ],
   "Disable": {
     "IndentSize": true

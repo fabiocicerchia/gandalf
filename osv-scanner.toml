@@ -1,0 +1,83 @@
+# Advisories in tools-requirements.txt: the third-party scanners baked into the
+# tools image. gandalf itself has no runtime dependencies, so none of this ships
+# with the package. Each entry expires, and then the gate asks again.
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-3807"
+ignoreUntil = 2027-03-31
+reason = "asteval is pinned by checkov."
+
+[[IgnoredVulns]]
+id = "GHSA-9w56-46f6-3qhx"
+ignoreUntil = 2027-03-31
+reason = "asteval is pinned by checkov."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-1325"
+ignoreUntil = 2027-03-31
+reason = "ecdsa comes with checkov, and no fixed release exists."
+
+[[IgnoredVulns]]
+id = "GHSA-5h93-6whr-6q8j"
+ignoreUntil = 2027-03-31
+reason = "mcp is pinned by semgrep."
+
+[[IgnoredVulns]]
+id = "GHSA-84m7-p3x7-pcfv"
+ignoreUntil = 2027-03-31
+reason = "mcp is pinned by semgrep."
+
+[[IgnoredVulns]]
+id = "GHSA-qx49-fqc8-xw99"
+ignoreUntil = 2027-03-31
+reason = "mcp is pinned by semgrep."
+
+[[IgnoredVulns]]
+id = "GHSA-rwrf-2pqf-9j8j"
+ignoreUntil = 2027-03-31
+reason = "mcp is pinned by semgrep."
+
+[[IgnoredVulns]]
+id = "GHSA-w4fh-qvv9-3v23"
+ignoreUntil = 2027-03-31
+reason = "mcp is pinned by semgrep."
+
+[[IgnoredVulns]]
+id = "GHSA-mf5v-w3w3-f6cg"
+ignoreUntil = 2027-03-31
+reason = "opentelemetry-api is pinned by semgrep."
+
+[[IgnoredVulns]]
+id = "GHSA-xcq7-p3pf-p88h"
+ignoreUntil = 2027-03-31
+reason = "opentelemetry-api is pinned by semgrep."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4403"
+ignoreUntil = 2027-03-31
+reason = "orjson comes with policy-sentry, and no fixed release exists."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4404"
+ignoreUntil = 2027-03-31
+reason = "orjson comes with policy-sentry, and no fixed release exists."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4405"
+ignoreUntil = 2027-03-31
+reason = "orjson comes with policy-sentry, and no fixed release exists."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4406"
+ignoreUntil = 2027-03-31
+reason = "orjson comes with policy-sentry, and no fixed release exists."
+
+[[IgnoredVulns]]
+id = "GHSA-53pm-wgxf-c6qf"
+ignoreUntil = 2027-03-31
+reason = "wcmatch is pinned by semgrep."
+
+[[IgnoredVulns]]
+id = "GHSA-5fhc-4v76-7q52"
+ignoreUntil = 2027-03-31
+reason = "wcmatch is pinned by semgrep."
