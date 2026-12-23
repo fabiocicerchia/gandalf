@@ -152,7 +152,6 @@ repos:
       - id: ruff-format
         exclude: ^\.github/actions/
 
-
   # JavaScript / TypeScript. Biome rather than eslint: one binary, no plugin
   # matrix, no new entry in package.json. Through npx as a local hook — the
   # biomejs/pre-commit environment installs the wrapper without its platform
@@ -184,7 +183,6 @@ repos:
           pipelinecomponents/luacheck@sha256:29b50ed2cb99e4eea19522f0c9b3b104661437e0b5158921df2d111eb6c5af2e
           luacheck
         types: [lua]
-
 
   # Shell. Picks up extensionless scripts by shebang, so `bin/` entrypoints and
   # other extensionless scripts are covered too.
