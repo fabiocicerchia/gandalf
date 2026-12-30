@@ -35,7 +35,7 @@ Or `make analyze`. Exit code is `1` when the verdict is red, `0` otherwise — C
 
 One pass over a scope, every gate against the same file set:
 
-```
+```text
   gandalf [--staged | --commit <sha> | --path <dir>]
       │
   scope ──────────────────► working tree, the index, or a commit checked out

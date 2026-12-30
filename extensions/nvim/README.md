@@ -7,7 +7,7 @@ Gandalf runs ~30 pluggable gates over a repository — ruff, semgrep, bandit,
 codeql, kics, trivy, licences, lizard, several LLM-judge gates — and produces a
 Red/Amber/Green scorecard with a 0–100 score. This plugin drives that CLI.
 
-```
+```text
 gandalf AMBER 93/100          -- while idle
 gandalf gates 12/37 · semgrep -- during a scan
 ```
@@ -33,7 +33,7 @@ carrying a copy of six key lists that would drift from the Python ones.
 
 The plugin lives in `extensions/nvim/` of the gandalf repository.
 
-**lazy.nvim**
+**lazy.nvim**:
 
 ```lua
 {
@@ -44,7 +44,7 @@ The plugin lives in `extensions/nvim/` of the gandalf repository.
 }
 ```
 
-**vim-plug**
+**vim-plug**:
 
 ```vim
 Plug 'fabiocicerchia/gandalf', { 'rtp': 'extensions/nvim' }
@@ -140,7 +140,7 @@ fills during a run rather than at the end of it.
 Both drive the same CLI, so the findings are the same findings. The surface
 differs.
 
-**Dropped**
+**Dropped**:
 
 | Setting / command | Why |
 | --- | --- |
@@ -150,7 +150,7 @@ differs.
 | `exportReport` | gandalf writes the HTML itself; `--out-dir` says where |
 | scope toggles, expand/collapse | Belong to the tree view |
 
-**Different**
+**Different**:
 
 - **Findings pane** → the quickfix list, where a list of places to go belongs here.
 - **Report** → a text float. gandalf's HTML report is a real document; open it from `--out-dir` in a browser rather than rendering a worse copy in a buffer.
@@ -166,7 +166,7 @@ make test    # 94 specs, headless, exactly as CI runs them
 One job per module:
 
 | Module | What it is |
-|---|---|
+| --- | --- |
 | `init.lua` | `setup()`, the triggers, and the public API it re-exports |
 | `state.lua` | what the plugin knows right now: config, snapshot, run, log |
 | `scan.lua` | running gandalf once, and the policy about when it may |

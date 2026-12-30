@@ -3,7 +3,7 @@
 ## Configuration (env vars)
 
 | Var | Default | Purpose |
-|-----|---------|---------|
+| ----- | --------- | --------- |
 | `GANDALF_LLM_URL` | `http://127.0.0.1:8787/v1` | headroom OpenAI-compatible base URL |
 | `GANDALF_MODEL` | `gpt-oss-120b` | model id for summary + remediation + the LLM-judge gates (compliance + the skill-backed gates) |
 | `GANDALF_MAX_TOKENS` | `8000` | max completion tokens (reasoning models need headroom or the last section truncates) |
@@ -97,7 +97,7 @@ adds to it again, repeatably, without touching a file. All three feed one list,
 matched the same way:
 
 | Pattern | Matches |
-|---|---|
+| --- | --- |
 | `node_modules` | that directory wherever it appears, and everything under it |
 | `src/generated` | that path from the repository root, and everything under it |
 | `*.min.js` | any path or filename the glob matches |

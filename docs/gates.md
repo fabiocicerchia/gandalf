@@ -28,7 +28,7 @@ Select gates per repo in `.gandalf.toml`: `only = [...]` (allowlist),
 ## Security — SAST, secrets, DAST, fuzz
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | `semgrep` | Pattern-based SAST across languages. | FAIL on any ERROR-severity rule or >5 findings, else WARN. A rule shipping an autofix suggests it on a PR. |
 | `bandit` | Python SAST (common insecure APIs). | |
 | `gitleaks` | Secret scanning (keys, tokens, credentials). | **Blocking** — a leak is a hard stop. |
@@ -41,7 +41,7 @@ Select gates per repo in `.gandalf.toml`: `only = [...]` (allowlist),
 ## Dependencies — known-vuln scanning
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | `osv` | `pip-audit` against Python requirements / project files. | |
 | `osv_scanner` | OSV scan across lockfiles (multi-ecosystem). | |
 | `govulncheck` | Go vulnerability database check. | Go toolchain. |
@@ -53,13 +53,13 @@ Select gates per repo in `.gandalf.toml`: `only = [...]` (allowlist),
 ## Licensing
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| --- | --- | --- |
 | `licenses` | Forbidden / restricted dependency licenses. | Reads the licences out of the `trivy` gate's scan rather than walking the tree again; permissive licenses ignored. |
 
 ## Infrastructure — IaC, containers, CI config
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | `checkov` | IaC misconfiguration (Terraform, k8s, Docker, …). | |
 | `kics` | IaC misconfiguration (Checkmarx); complements checkov/trivy. | Needs its query assets. |
 | `hadolint` | Dockerfile lint. | |
@@ -68,14 +68,14 @@ Select gates per repo in `.gandalf.toml`: `only = [...]` (allowlist),
 ## Database — SQL lint + migration safety
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| --- | --- | --- |
 | `sqlfluff` | SQL lint. | Self-skips without `.sql`; dialect via `GANDALF_SQL_DIALECT`. **Fixes** with `sqlfluff fix`. |
 | `squawk` | Unsafe Postgres DDL (blocking locks, dropped columns, non-concurrent indexes). | Self-skips without `.sql`. |
 
 ## Code quality — lint, format, types, dead code
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | `ruff` | Python lint. | **Fixes** with `ruff check --fix`; suggests the same edits on a PR. |
 | `format` | `ruff format --check` — formatting drift (does not rewrite). | **Fixes** by rewriting with `ruff format`. |
 | `mypy` | Python type checking. | |
@@ -95,13 +95,13 @@ Select gates per repo in `.gandalf.toml`: `only = [...]` (allowlist),
 ## Complexity
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| --- | --- | --- |
 | `lizard` | Cyclomatic complexity / function length thresholds. | Advisory (capped at WARN). |
 
 ## Documentation
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | `interrogate` | Python docstring coverage. | WARNs below `GANDALF_DOCSTRING_MIN` (default 60%); self-skips without Python. |
 | `mdl` | Markdown lint. | Advisory; self-skips without markdown. |
 | `codespell` | Common misspellings in code/docs. | **Fixes** unambiguous typos with `-w`; suggests them on a PR. |
@@ -109,7 +109,7 @@ Select gates per repo in `.gandalf.toml`: `only = [...]` (allowlist),
 ## Build & tests
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | `build` | Changed Python actually compiles (syntax/parse). | **Blocking**. |
 | `go_build` | `go build ./...`. | **Blocking**; Go toolchain. |
 | `tests` | Runs the project's pytest suite. | |
@@ -141,7 +141,7 @@ none, and C/C++ has no standard package manager — so for those two the generic
 ## Best practices
 
 | Gate | Checks | Notes |
-|------|--------|-------|
+| --- | --- | --- |
 | `compliance` | LLM judge scoring how fully the change satisfies the request. | Needs a request to judge; degrades to WARN. |
 | `scorecard` | OSSF Scorecard — repo security-posture score (0–10). | |
 
@@ -160,7 +160,7 @@ reporting amber; they are listed as disabled in the report. That is usually the
 largest saving available to an editor or pre-commit run.
 
 | Gate | Skill | Judges |
-|------|-------|--------|
+| ------ | ------- | -------- |
 | `security_assessment` | `security-assessment` | CNCF TAG-Security-style posture of the change. |
 | `quality_gate_review` | `quality-gate-review` | Six quality gates → GO / REVIEW / NO-GO verdict. |
 | `ruthless_refactor` | `ruthless-refactor` | Duplication, dead code, needless indirection, reinvented stdlib. |
@@ -266,7 +266,7 @@ as a clean pass.
 Python:
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `build` | yes | — (stdlib) | every Python file compiles (syntax) |
 | `ruff` | no | ruff | lint |
 | `format` | no | ruff format | formatting drift (`--check`) |
@@ -277,7 +277,7 @@ Python:
 Cross-language SAST / deps / secrets / IaC:
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `semgrep` | no | semgrep | SAST — python **+ go + js + ts** + owasp + secrets |
 | `codeql` | no | codeql (bundle / own image) | semantic SAST (data-flow/taint) — python, js/ts, go |
 | `gitleaks` | yes | gitleaks | secrets in the tree |
@@ -292,7 +292,7 @@ Cross-language SAST / deps / secrets / IaC:
 Shell / CI / config / prose:
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `shellcheck` | no | shellcheck | shell script bugs (`*.sh`/`*.bash`) |
 | `actionlint` | no | actionlint | GitHub Actions workflow lint |
 | `yamllint` | no | yamllint | YAML lint |
@@ -303,14 +303,14 @@ Shell / CI / config / prose:
 Database (self-skips without `*.sql`; dialect via `GANDALF_SQL_DIALECT`, default `ansi`):
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| --- | --- | --- | --- |
 | `sqlfluff` | no | sqlfluff | SQL lint / style |
 | `squawk` | no | squawk | Postgres migration safety (unsafe DDL, locks, …) |
 
 Go (host toolchain; self-skips without `go.mod`):
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `go_build` | yes | go | `go build ./...` compiles |
 | `golangci_lint` | no | golangci-lint | meta-linter (govet, staticcheck, errcheck, unused, …) |
 | `govulncheck` | no | govulncheck | Go vulns (reachability-aware) |
@@ -319,7 +319,7 @@ Go (host toolchain; self-skips without `go.mod`):
 Node / TypeScript (host toolchain; self-skips without `package.json`):
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `eslint` | no | npx eslint | JS/TS lint (project-local config) |
 | `tsc` | no | npx tsc | TypeScript type check (needs `tsconfig.json`) |
 | `node_test` | no | npm test | runs the `test` script |
@@ -328,7 +328,7 @@ Java / Kotlin (host build tool; runs where the manifest is, self-skips without
 `pom.xml` / `build.gradle[.kts]`):
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `java_build` | yes | mvn / gradle | `mvn compile` or `gradle classes` |
 | `checkstyle` | no | checkstyle | Java style/lint (repo ruleset, else Google style) |
 | `ktlint` | no | ktlint | Kotlin lint (`*.kt`/`*.kts` only) |
@@ -339,7 +339,7 @@ Ruby (host toolchain; the lint/test gates want a real project — `Gemfile`,
 pull them in):
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `ruby_syntax` | yes | ruby | `ruby -c` over the files in scope |
 | `rubocop` | no | rubocop | lint / style |
 | `bundler_audit` | no | bundle-audit | advisories against `Gemfile.lock` |
@@ -349,7 +349,7 @@ PHP (prefers the project's own `vendor/bin/`; self-skips without `composer.json`
 or `*.php`):
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `php_syntax` | yes | php | `php -l` over the files in scope |
 | `phpcs` | no | phpcs | style/lint (repo ruleset, else PSR-12) |
 | `composer_audit` | no | composer | Packagist advisories for `composer.lock` |
@@ -358,7 +358,7 @@ or `*.php`):
 C / C++ (self-skips without `CMakeLists.txt` / C sources):
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `cpp_build` | no | cmake + a compiler | configure + build in a throwaway dir |
 | `cppcheck` | no | cppcheck | static analysis, no compile DB needed |
 | `cpp_test` | no | ctest | runs an already-configured build tree's tests |
@@ -366,7 +366,7 @@ C / C++ (self-skips without `CMakeLists.txt` / C sources):
 .NET (all four are the SDK itself; self-skips without a `*.sln`/`*.csproj`):
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `dotnet_build` | yes | dotnet | `dotnet build` compiles |
 | `dotnet_format` | no | dotnet | formatting / style drift |
 | `dotnet_audit` | no | dotnet | vulnerable NuGet packages (transitive too) |
@@ -375,7 +375,7 @@ C / C++ (self-skips without `CMakeLists.txt` / C sources):
 Tests + compliance + dynamic:
 
 | Gate | Blocking | Tool | Checks |
-|------|----------|------|--------|
+| ------ | ---------- | ------ | -------- |
 | `tests` | no | pytest | runs the Python test suite |
 | `compliance` | no | LLM (headroom) | does the diff satisfy `--title`/`--body`? (≥85% = pass) |
 | `atheris` | no | atheris | coverage-guided fuzzing (needs a harness) |
@@ -400,7 +400,7 @@ the endpoint is unreachable — so static-only runs aren't blocked by a missing
 model.
 
 | Gate | Blocking | Skill | Judges |
-|------|----------|-------|--------|
+| ------ | ---------- | ------- | -------- |
 | `quality_gate_review` | yes | [`quality-gate-review`](../src/gandalf/assets/quality-gate-review) | six weighted quality gates → GO / REVIEW / NO-GO (pass / warn / fail) |
 | `ruthless_refactor` | no | [`ruthless-refactor`](../src/gandalf/assets/ruthless-refactor) | simplification wins: duplication, dead code, needless indirection, custom-vs-library |
 | `pr_code_summary` | no | [`pr-code-summarizer`](../src/gandalf/assets/pr-code-summarizer) | a technical-lead's 60-second read; warns when complexity/risk is high |
@@ -431,7 +431,7 @@ embedded, or nothing is in scope: never a false pass. All three are generic (run
 on every change).
 
 | Gate | Category | Embedded skill(s) | Judges |
-|------|----------|-------------------|--------|
+| ------ | ---------- | ------------------- | -------- |
 | `grill_me` | Design readiness | [`grill-me`](../src/gandalf/assets/grill-me) → `grilling` | The load-bearing decisions the change leaves unresolved or ambiguous (PASS ≥ 80). |
 | `codebase_architecture` | Architecture | [`improve-codebase-architecture`](../src/gandalf/assets/improve-codebase-architecture) → `codebase-design` | Deep-module health — shallow modules, poor locality, leaky seams, hard-to-test interfaces (PASS ≥ 75). |
 | `well_architected` | Well-Architected | [`well-architected`](../src/gandalf/assets/well-architected) | The change against all six Well-Architected pillars, HRIs/MRIs tagged by severity (PASS ≥ 75). |

@@ -14,10 +14,10 @@ Nothing is installed on the runner and no secrets beyond the built-in
 
 1. Copy [`gandalf-pr-review.yml`](gandalf-pr-review.yml) into your repo at
    `.github/workflows/gandalf-pr-review.yml`.
-2. Pin the action: the file pins `fabiocicerchia/gandalf` to a release's full
+1. Pin the action: the file pins `fabiocicerchia/gandalf` to a release's full
    commit SHA; bump it to the release you want, so your CI stays reproducible
    and you control upgrades.
-3. Open a pull request. gandalf reviews it and posts comments.
+1. Open a pull request. gandalf reviews it and posts comments.
 
 The whole workflow:
 
@@ -44,7 +44,7 @@ jobs:
 ## Inputs
 
 | Input | Default | Purpose |
-|-------|---------|---------|
+| ------- | --------- | --------- |
 | `code-scanning` | `true` | Also upload findings to GitHub Code Scanning. `false` = only inline comments. |
 | `pr-number` | current PR | PR to post the review to. |
 | `base-sha` / `head-sha` | from the PR event | Commits whose diff is scanned. |
@@ -127,12 +127,12 @@ App:
 1. Create a GitHub App (Settings → Developer settings → GitHub Apps → New). Give
    it a **name** (this becomes `<name>[bot]`) and upload a **logo** (this is the
    icon shown next to every comment).
-2. Permissions: **Pull requests: Read & write** (and **Contents: Read**). No
+1. Permissions: **Pull requests: Read & write** (and **Contents: Read**). No
    webhook needed.
-3. Generate a **private key**, then **Install** the App on your repo.
-4. Add two repository secrets: `APP_ID` (the App's numeric id) and
+1. Generate a **private key**, then **Install** the App on your repo.
+1. Add two repository secrets: `APP_ID` (the App's numeric id) and
    `APP_PRIVATE_KEY` (the private-key PEM).
-5. Pass them to the action:
+1. Pass them to the action:
 
    ```yaml
    - uses: fabiocicerchia/gandalf@main
