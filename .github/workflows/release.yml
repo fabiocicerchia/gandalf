@@ -63,13 +63,13 @@ jobs:
     if: needs.release-please.outputs.release_created == 'true'
     permissions:
       contents: write
+      id-token: write # the Marketplace trusts the run's identity, not a token
     uses: ./.github/workflows/publish-extension.yml
     with:
       tag: ${{ needs.release-please.outputs.tag_name }}
-    # Named rather than `secrets: inherit`: the reusable workflow gets the two
-    # publishing tokens and nothing else this repository happens to hold.
+    # Named rather than `secrets: inherit`: the reusable workflow gets the one
+    # publishing token and nothing else this repository happens to hold.
     secrets:
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
       OVSX_PAT: ${{ secrets.OVSX_PAT }}
 
   # Immutable releases freeze a release's assets the moment it is published, so
