@@ -9,18 +9,17 @@ name: publish-extension
 # start workflows from GITHUB_TOKEN events. Called in the same run, it just
 # works — no PAT to mint, rotate, or leak.
 #
-# Nothing happens without the tokens: each publish step is skipped when its
-# secret is missing, so this file is inert until VSCE_PAT (VS Marketplace) and
-# OVSX_PAT (Open VSX) are set in the repository's secrets. Marketplace versions
-# are immutable — a version published once can never be replaced, only
-# superseded — so the version check below is deliberately strict.
-#
-# DEADLINE: Azure DevOps retires global PATs on 2026-12-01, and VSCE_PAT is one.
-# After that the Marketplace step has to authenticate through Microsoft Entra ID
-# (`vsce publish --azure-credential`, fed by a federated credential rather than a
-# stored secret). Open VSX is unaffected. Doing it needs an Azure app
-# registration first, so it is a change to make deliberately, not on the day.
+# The VS Marketplace needs no stored token: it trusts this repository through a
+# Trusted Publishing policy on the publisher, and `vsce --oidc` exchanges the job's
+# GitHub identity for a credential that lasts minutes. The policy has to name THIS
+# file, not the release.yml that calls it: the Marketplace matches the workflow the
+# publishing job is written in. Without the policy the publish fails, and the
+# release stays a draft.
 # https://code.visualstudio.com/api/working-with-extensions/publishing-extension
+#
+# Open VSX still takes a token, and is skipped while OVSX_PAT is not set.
+# Marketplace versions are immutable (a version published once can never be
+# replaced, only superseded), so the version check below is deliberately strict.
 
 on:
   workflow_call:
@@ -30,9 +29,6 @@ on:
         required: true
         type: string
     secrets:
-      VSCE_PAT:
-        description: "VS Marketplace token. Absent means the publish is skipped."
-        required: false
       OVSX_PAT:
         description: "Open VSX token. Absent means the publish is skipped."
         required: false
@@ -129,6 +125,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write  # attach the VSIX to the release
+      id-token: write  # the identity the Marketplace trusts
     env:
       EXT: vsix
       VSIX_NAME: gandalf-quality-gates
@@ -138,25 +135,20 @@ jobs:
           name: vsix
           path: vsix
 
-      # `secrets` cannot be read from a job-level `if`, so which registries are
-      # reachable is decided here and read back as step outputs.
-      - name: Which registries are configured
+      # `secrets` cannot be read from an `if`, so whether Open VSX is reachable is
+      # decided here and read back as a step output.
+      - name: Is Open VSX configured
         id: tokens
         env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: |
-          {
-            echo "marketplace=$([ -n "$VSCE_PAT" ] && echo true || echo false)"
-            echo "openvsx=$([ -n "$OVSX_PAT" ] && echo true || echo false)"
-          } >> "$GITHUB_OUTPUT"
+        run: echo "openvsx=$([ -n "$OVSX_PAT" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
+      # --skip-duplicate: re-running a release that failed further down must not
+      # stop here because the version is already out.
       - name: Publish to the VS Marketplace
-        if: steps.tokens.outputs.marketplace == 'true'
         env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
           VSIX: ${{ needs.package.outputs.vsix }}
-        run: npx --yes @vscode/vsce@4.1.1 publish --no-dependencies --packagePath "$EXT/$VSIX"
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --no-dependencies --packagePath "$EXT/$VSIX"
 
       # Where VSCodium and Cursor look. A separate registry with its own
       # namespace and token, not a mirror of the Marketplace.
@@ -180,12 +172,11 @@ jobs:
       - name: Say what happened
         env:
           VERSION: ${{ needs.package.outputs.version }}
-          MARKETPLACE: ${{ steps.tokens.outputs.marketplace }}
           OPENVSX: ${{ steps.tokens.outputs.openvsx }}
         run: |
           say() { [ "$1" = true ] && echo published || echo "skipped (no $2)"; }
           {
             echo "### $VSIX_NAME $VERSION"
-            echo "- VS Marketplace: $(say "$MARKETPLACE" VSCE_PAT)"
+            echo "- VS Marketplace: published"
             echo "- Open VSX: $(say "$OPENVSX" OVSX_PAT)"
           } >> "$GITHUB_STEP_SUMMARY"

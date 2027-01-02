@@ -504,9 +504,8 @@ start workflows from GITHUB_TOKEN events. It re-stamps the version from the tag 
 normally a no-op, but `workflow_dispatch` takes a version too, and a manifest
 that disagrees with the tag must never ship.
 
-The workflow is inert until the tokens exist. Each publish step is skipped when
-its secret is missing, and the job summary says which registries were skipped
-and why, so a run without secrets packages and attaches rather than fails.
+The VS Marketplace trusts the workflow itself, so there is no token for it. Open
+VSX needs one, and is skipped while it is missing; the job summary says so.
 
 Two one-time setup steps only the repository owner can do:
 
@@ -514,11 +513,12 @@ Two one-time setup steps only the repository owner can do:
 | --- | --- | --- |
 | Account | [Azure DevOps](https://dev.azure.com) organisation | GitHub, via [open-vsx.org](https://open-vsx.org) |
 | Namespace | publisher `fabiocicerchia`, created at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) | namespace `fabiocicerchia`, `ovsx create-namespace` |
-| Token | PAT scoped **All accessible organizations** + **Marketplace → Manage** | access token from the Open VSX profile page |
-| Secret | `VSCE_PAT` | `OVSX_PAT` |
+| Access | a Trusted Publishing policy on the publisher, see below | access token from the Open VSX profile page |
+| Secret | none | `OVSX_PAT` |
 
-The PAT's organisation scope is the one that catches people out: a PAT limited
-to a single Azure DevOps organisation authenticates and then fails to publish.
+The policy is created on the publisher page, under Trusted Publishing: this
+repository's owner and name, workflow `publish-extension.yml`, no environment.
+It names that file and not `release.yml`, which only calls it.
 
 `make ext-publish` does the same thing from a laptop when CI is not an option.
 It needs the same environment variables and it publishes whatever is in the
